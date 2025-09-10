@@ -1,0 +1,92 @@
+% Defining the document class and basic setup
+\documentclass[a4paper,12pt]{article}
+
+% Including necessary packages
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2.5cm, right=2.5cm}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{datetime2}
+
+% Defining colors
+\definecolor{primary}{RGB}{1, 133, 234}
+\definecolor{secondary}{RGB}{44, 62, 80}
+
+% Setting up the header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\color{primary}\textbf{247Rents}}
+\rhead{\color{secondary}Invoice}
+\cfoot{\color{secondary}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Setting up the document
+\begin{document}
+
+% Adding company logo and details
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{\Large 247Rents} & \textbf{Invoice No:} \VAR{invoice_number} \\
+  Your Event, Our Solution & \textbf{Date:} \DTMtoday \\
+  Lagos, Nigeria & \\
+  Phone: +2347069921621 & \\
+  Email: support@247rents.com & \\
+\end{tabularx}
+
+\vspace{1cm}
+
+% Adding client details
+\textbf{Billed To:} \\
+\VAR{client_name} \\
+\VAR{client_email} \\
+\VAR{client_location} \\
+
+\vspace{0.5cm}
+
+% Adding booking details table
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \toprule
+  \textbf{Description} & \textbf{Amount (₦)} \\
+  \midrule
+  \textbf{Booking: \VAR{booking_name}} & \\
+  Item: \VAR{item_name} & \\
+  Dates: \DTMdate{\VAR{start_date}} -- \DTMdate{\VAR{end_date}} & \\
+  Guests: \VAR{guest_count} & \\
+  Price per Day: \VAR{price_per_day} & \VAR{price_per_day} \\
+  Total Days: \VAR{total_days} & \\
+  \midrule
+  \textbf{Total} & \VAR{total_price} \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.5cm}
+
+% Adding additional details
+\textbf{Additional Details:} \\
+Category: \VAR{category} \\
+Type: \VAR{type} \\
+Amenities: \VAR{amenities_description} \\
+Rules: \VAR{rules} \\
+Special Requests: \VAR{special_requests} \\
+
+\vspace{0.5cm}
+
+% Adding payment instructions
+\textbf{Payment Instructions:} \\
+Please make payment to: \\
+Bank Name: Union Bank \\
+Account Name: 247Rents \\
+Account Number: 0234001627 \\
+\color{primary}\textbf{Note:} Payment is due within 7 days of invoice issuance.
+
+\vspace{1cm}
+
+% Adding footer note
+\begin{center}
+  \color{secondary}
+  Thank you for choosing 247Rents! For inquiries, contact us at support@247rents.com or +2347069921621.
+\end{center}
+
+\end{document}
